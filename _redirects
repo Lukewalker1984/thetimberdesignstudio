@@ -1,0 +1,60 @@
+# Redirects from the old Wix site.
+#
+# Netlify reads this file from the root of the published site. One rule per
+# line: from, to, status code. Rules are matched top to bottom, so the first
+# match wins.
+#
+# GitHub Pages cannot do any of this — it serves files and nothing else.
+# That is the reason the site is hosted here instead.
+
+# ---------------------------------------------------------------------------
+# Pages that moved. 301 = permanent, which is what passes the ranking signal
+# from the old URL to the new one.
+# ---------------------------------------------------------------------------
+
+/services                                                        /services.html   301
+/projects                                                        /projects.html   301
+/contact                                                         /contact.html    301
+
+# No about page on the new site. The "since 2015, Leicester, 500+ projects"
+# material that page carried is on the home page.
+/about-us                                                        /                301
+
+# Supplier enquiry page — the contact form now covers it.
+/new-supplier                                                    /contact.html    301
+
+# The two Wix blog posts. Both were about timber frame design standards, so
+# the services page is an honest destination rather than a dumping ground.
+/post/understanding-timber-frame-design-standards-in-leicester   /services.html   301
+/post/mastering-timber-design-principles-in-leicester            /services.html   301
+
+# ---------------------------------------------------------------------------
+# Pages that are gone: garden rooms, garden offices, the garden room ebook,
+# exhibitions, the online store, and the blog.
+#
+# There is deliberately NO rule for these. Netlify serves 404.html with a
+# genuine 404 status for any path it does not recognise, which is the correct
+# answer. Redirecting them to a timber frame page would be a soft 404: Google
+# sees that the destination does not answer the original query, passes no
+# ranking signal, and the visitor lands somewhere that is not what they
+# clicked.
+#
+# If the SEO company would rather serve 410 Gone — "deliberately removed, stop
+# asking", which drops the URLs from the index faster than a 404 — uncomment
+# the block below and redeploy. Check one with
+#   curl -I https://www.thetimberdesignstudio.com/garden-rooms
+# afterwards and confirm it reports 410.
+# ---------------------------------------------------------------------------
+
+# /garden-rooms              /404.html   410
+# /garden-offices            /404.html   410
+# /garden-room-ebook         /404.html   410
+# /exhibitions               /404.html   410
+# /online-store              /404.html   410
+# /blog                      /404.html   410
+# /blog/categories/*         /404.html   410
+
+# ---------------------------------------------------------------------------
+# Nothing below this line. Netlify handles the apex-to-www redirect itself
+# once a primary domain is set, so it does not belong here.
+# ---------------------------------------------------------------------------

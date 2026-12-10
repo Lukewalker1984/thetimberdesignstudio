@@ -1,0 +1,9 @@
+# Everything here is public and may be indexed, images included.
+User-agent: *
+Allow: /
+
+# Image and media crawlers — explicitly welcome
+User-agent: Googlebot-Image
+Allow: /
+
+Sitemap: https://www.thetimberdesignstudio.com/sitemap.xml

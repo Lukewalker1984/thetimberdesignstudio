@@ -1,0 +1,11 @@
+{
+  "name": "The Timber Design Studio",
+  "short_name": "Timber Design",
+  "icons": [
+    { "src": "/assets/img/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/assets/img/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ],
+  "theme_color": "#131E27",
+  "background_color": "#F9F8F4",
+  "display": "browser"
+}

@@ -1,0 +1,36 @@
+#  Netlify configuration for The Timber Design Studio
+#
+#  There is nothing to build. The site is finished HTML, so Netlify publishes
+#  the repository root exactly as it is.
+
+[build]
+  publish = "."
+  command = ""
+
+#  ---------------------------------------------------------------------------
+#  Pretty URLs: OFF, deliberately.
+#
+#  Netlify turns this ON by default. With it on, Netlify rewrites the links
+#  inside the HTML it serves after upload, so every href="/services.html" in
+#  the pages becomes href="/services" — while the canonical tags, the sitemap
+#  and the redirects still say .html.
+#
+#  That splits every page in two as far as Google is concerned: it follows
+#  links to one address and is told by the canonical that the real page is at
+#  another. It is a well-known way to lose rankings during a migration, which
+#  is exactly what this move is trying to avoid.
+#
+#  This site uses .html consistently everywhere — internal links, canonical
+#  tags, sitemap.xml and _redirects all agree — so the fix is to leave the
+#  markup alone.
+#
+#  If you ever decide to move the whole site to extension-less URLs, this flag
+#  is not the way to do it. The canonical tags, the sitemap and the redirect
+#  targets all have to change at the same time, in the generator.
+#  ---------------------------------------------------------------------------
+
+[build.processing]
+  skip_processing = false
+
+[build.processing.html]
+  pretty_urls = false
