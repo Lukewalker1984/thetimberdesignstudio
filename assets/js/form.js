@@ -137,8 +137,17 @@
   form.addEventListener('submit', function (e) {
     e.preventDefault();
 
-    /* anything in the honeypot means a bot filled the form in */
-    if (form.elements._gotcha && form.elements._gotcha.value) { return; }
+    /* Anything in the honeypot usually means a bot filled the form in.
+       This used to `return` silently, which meant that on the rare
+       occasion a real person's browser autofilled the field, their
+       enquiry vanished with no error and no record of it. Never discard
+       a human's enquiry without telling them: hand them the mailto
+       fallback instead, so the message still reaches the studio. Bots do
+       not open mail clients, so nothing is gained by the spammer. */
+    if (form.elements._gotcha && form.elements._gotcha.value) {
+      mailtoFallback('Our spam check caught this one by mistake.');
+      return;
+    }
 
     var firstBad = null;
     Object.keys(RULES).forEach(function (n) {
@@ -175,7 +184,7 @@
          and gives Ads and Search Console a real URL to count as a
          conversion. The inline message above covers the moment between
          the response and the page changing. */
-      window.location.href = 'thanks.html';
+      window.location.href = '/thanks';
     }).catch(function () {
       mailtoFallback('The form could not reach our server.');
       if (btn) { btn.disabled = false; }

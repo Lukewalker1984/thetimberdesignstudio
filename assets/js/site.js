@@ -297,12 +297,23 @@
   window.addEventListener('load', onScroll);
   sweep();
 
-  /* Mark the current page in the nav ----------------------- */
-  var here = location.pathname.split('/').pop() || 'index.html';
+  /* Mark the current page in the nav -----------------------
+     URLs are extensionless now, but a visitor can still arrive on the
+     .html form from an old link or a bookmark, so normalise both sides
+     rather than comparing the raw strings. */
+  function samePage(p) {
+    p = (p || '').split('#')[0].split('?')[0];
+    p = p.replace(/^https?:\/\/[^/]+/, '');
+    p = p.replace(/\.html$/, '');
+    if (p.charAt(0) !== '/') p = '/' + p;
+    p = p.replace(/\/index$/, '/');
+    if (p.length > 1) p = p.replace(/\/+$/, '');
+    return p || '/';
+  }
+  var here = samePage(location.pathname);
   var links = document.querySelectorAll('.nav a');
   for (var i = 0; i < links.length; i++) {
-    var href = links[i].getAttribute('href');
-    if (href === here) {
+    if (samePage(links[i].getAttribute('href')) === here) {
       links[i].setAttribute('aria-current', 'page');
     }
   }

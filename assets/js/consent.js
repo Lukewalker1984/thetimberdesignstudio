@@ -92,7 +92,7 @@
         '<p class="cc-txt"><b>Cookies.</b> This site needs none to work, and sets none ' +
         'unless you say yes. With your agreement we would use them to see which pages ' +
         'people read and whether our ads bring anyone here. ' +
-        '<a href="privacy.html#cookies">What we would store</a>.</p>' +
+        '<a href="/privacy#cookies">What we would store</a>.</p>' +
         '<div class="cc-btns">' +
           '<button type="button" class="btn btn--line cc-no">Reject</button>' +
           '<button type="button" class="btn btn--ink cc-yes">Accept</button>' +
@@ -127,7 +127,7 @@
     if (!a) { return; }
     e.preventDefault();
     if (!anyTags()) {
-      window.location.href = 'privacy.html#cookies';
+      window.location.href = '/privacy#cookies';
       return;
     }
     try { localStorage.removeItem(KEY); } catch (err) { /* nothing to clear */ }

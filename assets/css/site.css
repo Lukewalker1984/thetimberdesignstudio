@@ -1144,7 +1144,16 @@ a.crow:hover b{color:var(--osb)}
 }
 
 /* ---- contact form validation ---- */
-.hp{position:absolute!important;left:-9999px;width:1px;height:1px;opacity:0}
+/* Spam honeypot.
+
+   This was position:absolute;left:-9999px, which keeps the field off
+   screen but leaves it a live, focusable text input. Chrome's autofill
+   and password managers fill those — they ignore autocomplete="off" on
+   contact-shaped fields — and a filled honeypot made the form discard
+   the enquiry in silence. display:none is skipped by autofill, and
+   naive bots fill every input in the DOM regardless of CSS, so the trap
+   still works. */
+.hp{display:none!important}
 .field-err{
   font-family:var(--sans);font-size:.8rem;line-height:1.45;
   color:#FF8A8A;margin-top:.4rem;
