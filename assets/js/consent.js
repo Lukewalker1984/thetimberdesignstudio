@@ -17,8 +17,8 @@
   'use strict';
 
   var TAGS = {
-    ga4:   '',   // e.g. 'G-XXXXXXXXXX'   Google Analytics 4
-    meta:  '',   // e.g. '1234567890'     Meta (Facebook) pixel
+    ga4:   'G-8CGK49ENBV',      // Google Analytics 4, property "The Timber Design Studio – website"
+    meta:  '113881087250862',   // Meta pixel, TTDS business portfolio
     gads:  ''    // e.g. 'AW-XXXXXXXXX'   Google Ads conversion tag
   };
 
@@ -73,6 +73,13 @@
       /* eslint-enable */
       window.fbq('init', TAGS.meta);
       window.fbq('track', 'PageView');
+    }
+
+    /* The thank-you page is only reached after an enquiry has gone
+       through, so count it as a lead in both tools. */
+    if (/^\/thanks(\.html)?\/?$/.test(window.location.pathname)) {
+      if (TAGS.ga4 && window.gtag) { window.gtag('event', 'generate_lead'); }
+      if (TAGS.meta && window.fbq) { window.fbq('track', 'Lead'); }
     }
   }
 
