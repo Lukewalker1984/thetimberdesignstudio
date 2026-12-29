@@ -1091,6 +1091,10 @@ a.crow:hover b{color:var(--osb)}
   .cc-btns{margin-left:0}
   .cc-btns .btn{flex:1;text-align:center;justify-content:center}
 }
+/* Netlify draws a small "Powered by Netlify" badge fixed to the bottom
+   right corner, above everything else. Leave a strip under the cookie
+   buttons so the badge never sits on top of Accept. */
+.cc-in{padding-bottom:calc(1.15rem + 56px)}
 @media print{.cc{display:none}}
 
 /* ============================================================
