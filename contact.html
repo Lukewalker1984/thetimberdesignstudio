@@ -121,14 +121,27 @@ location.replace('https://'+location.host+location.pathname+location.search+loca
     <div>
       <h2>Get a quote</h2>
       <p class="lead mt-s">The more you can tell us at this stage, the more accurate the fee and the programme will be.</p>
+      <!-- Web3Forms, moved from Formspree in Dec 2026. The reason was volume:
+           Formspree's free plan allows 50 submissions a month across the whole
+           account, and cold-outreach bots were eating most of them. Web3Forms
+           allows 250 a month free. -->
       <form class="form mt-m" id="enquiry" novalidate
-            action="https://formspree.io/f/mjywwoyv" method="POST">
-        <input type="hidden" name="_subject" value="Website enquiry — The Timber Design Studio">
-        <!-- No-JS fallback only. Formspree honours _next on paid plans; on the
-             free plan it is ignored and the submitter sees Formspree's own page.
-             With JS on (virtually everyone) form.js redirects instead, so the
-             thank-you page works regardless of plan. -->
-        <input type="hidden" name="_next" value="https://www.thetimberdesignstudio.com/thanks">
+            action="https://api.web3forms.com/submit" method="POST">
+
+        <!-- The access key is MEANT to be public — Web3Forms' own FAQ says so,
+             because it only identifies which inbox a submission belongs to.
+             Replace the placeholder below with the key emailed to you when you
+             create it at web3forms.com. Until you do, form.js detects the
+             placeholder and falls back to opening an email instead, so no
+             enquiry is lost in the meantime. -->
+        <input type="hidden" name="access_key" value="YOUR_ACCESS_KEY_HERE">
+
+        <input type="hidden" name="subject" value="Website enquiry — The Timber Design Studio">
+        <input type="hidden" name="from_name" value="The Timber Design Studio website">
+
+        <!-- No-JS fallback only. With JS on (virtually everyone) form.js
+             redirects to the thank-you page itself. -->
+        <input type="hidden" name="redirect" value="https://www.thetimberdesignstudio.com/thanks">
         <div class="frow">
           <div class="field field--ink"><label for="name">Name</label><input id="name" name="name" type="text" autocomplete="name" required></div>
           <div class="field field--ink"><label for="company">Company</label><input id="company" name="company" type="text" autocomplete="organization"></div>
@@ -159,14 +172,18 @@ location.replace('https://'+location.host+location.pathname+location.search+loca
                field with this exact name is absent. -->
           <textarea id="msg" name="About the project" rows="5" required minlength="20"
             placeholder="Building type, number of units, storeys, location, and when you need the drawings."></textarea></div>
-        <!-- Spam honeypot. Deliberately the LAST field rather than the
-             first: password managers and browser autofill tend to fill the
-             first text input they find, and when they filled this one the
-             enquiry was thrown away without a word. Hidden with display:none
-             (see .hp in site.css) so autofill skips it entirely. -->
+        <!-- Spam honeypot: Web3Forms' own "botcheck". Bots tick every box they
+             find; a visitor never sees it.
+
+             Note it is a CHECKBOX, not a text input. The old Formspree
+             honeypot was a text field, and browser autofill and password
+             managers filled it in for real people — which made Formspree
+             class 20 genuine submissions as spam and send no email at all.
+             Autofill does not tick checkboxes, so that whole failure mode is
+             gone rather than merely patched. Still kept last in the form and
+             hidden with display:none (see .hp in site.css). -->
         <div class="hp" aria-hidden="true">
-          <label for="_gotcha">Leave this field empty</label>
-          <input type="text" id="_gotcha" name="_gotcha" tabindex="-1" autocomplete="off">
+          <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off">
         </div>
         <div>
           <button class="btn btn--solid" type="submit">Send enquiry</button>
