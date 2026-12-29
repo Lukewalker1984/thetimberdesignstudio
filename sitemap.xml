@@ -118,7 +118,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://www.thetimberdesignstudio.com/services.html</loc>
+    <loc>https://www.thetimberdesignstudio.com/services</loc>
     <priority>0.9</priority>
     <image:image>
       <image:loc>https://www.thetimberdesignstudio.com/assets/img/logo.png</image:loc>
@@ -154,7 +154,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://www.thetimberdesignstudio.com/projects.html</loc>
+    <loc>https://www.thetimberdesignstudio.com/projects</loc>
     <priority>0.8</priority>
     <image:image>
       <image:loc>https://www.thetimberdesignstudio.com/assets/img/logo.png</image:loc>
@@ -286,7 +286,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://www.thetimberdesignstudio.com/outsourcing.html</loc>
+    <loc>https://www.thetimberdesignstudio.com/outsourcing</loc>
     <priority>0.9</priority>
     <image:image>
       <image:loc>https://www.thetimberdesignstudio.com/assets/img/logo.png</image:loc>
@@ -322,7 +322,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://www.thetimberdesignstudio.com/self-build.html</loc>
+    <loc>https://www.thetimberdesignstudio.com/self-build</loc>
     <priority>0.9</priority>
     <image:image>
       <image:loc>https://www.thetimberdesignstudio.com/assets/img/logo.png</image:loc>
@@ -338,7 +338,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://www.thetimberdesignstudio.com/privacy.html</loc>
+    <loc>https://www.thetimberdesignstudio.com/privacy</loc>
     <priority>0.2</priority>
     <image:image>
       <image:loc>https://www.thetimberdesignstudio.com/assets/img/logo.png</image:loc>
@@ -350,7 +350,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://www.thetimberdesignstudio.com/terms.html</loc>
+    <loc>https://www.thetimberdesignstudio.com/terms</loc>
     <priority>0.2</priority>
     <image:image>
       <image:loc>https://www.thetimberdesignstudio.com/assets/img/logo.png</image:loc>
@@ -362,7 +362,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://www.thetimberdesignstudio.com/contact.html</loc>
+    <loc>https://www.thetimberdesignstudio.com/contact</loc>
     <priority>0.8</priority>
     <image:image>
       <image:loc>https://www.thetimberdesignstudio.com/assets/img/logo.png</image:loc>
