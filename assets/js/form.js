@@ -118,9 +118,19 @@
         lines.push(LABELS[n] + ': ' + String(v).trim());
       }
     });
-    /* anything else on the form that we have not named above */
+    /* Anything else on the form that we have not named above.
+
+       PLUMBING is the set of fields the form backend needs but a human
+       should never see in an email. Under Formspree these all began with
+       an underscore, so one check on the first character was enough.
+       Web3Forms uses plain names, so they have to be listed: without this,
+       the access key and the redirect URL end up pasted into the body of
+       the enquiry. */
+    var PLUMBING = {
+      access_key: 1, subject: 1, from_name: 1, redirect: 1, botcheck: 1, replyto: 1
+    };
     data.forEach(function (v, n) {
-      if (n.charAt(0) === '_' || LABELS[n] || !String(v).trim()) { return; }
+      if (n.charAt(0) === '_' || PLUMBING[n] || LABELS[n] || !String(v).trim()) { return; }
       lines.push(n + ': ' + String(v).trim());
     });
 
@@ -137,14 +147,12 @@
   form.addEventListener('submit', function (e) {
     e.preventDefault();
 
-    /* Anything in the honeypot usually means a bot filled the form in.
-       This used to `return` silently, which meant that on the rare
-       occasion a real person's browser autofilled the field, their
-       enquiry vanished with no error and no record of it. Never discard
-       a human's enquiry without telling them: hand them the mailto
-       fallback instead, so the message still reaches the studio. Bots do
-       not open mail clients, so nothing is gained by the spammer. */
-    if (form.elements._gotcha && form.elements._gotcha.value) {
+    /* A ticked honeypot means a bot filled the form in. It is a hidden
+       checkbox now, which autofill cannot touch, so a real person tripping
+       it is close to impossible — but still never discard an enquiry in
+       silence. Hand over the mailto fallback so the message reaches the
+       studio anyway. Bots do not open mail clients. */
+    if (form.elements.botcheck && form.elements.botcheck.checked) {
       mailtoFallback('Our spam check caught this one by mistake.');
       return;
     }
@@ -161,7 +169,12 @@
       return;
     }
 
-    if (/YOUR_FORM_ID/.test(form.getAttribute('action'))) {
+    /* The form is inert until the Web3Forms access key is pasted in.
+       Rather than posting to an endpoint that will reject it, detect the
+       placeholder and route the enquiry to email instead, so nothing is
+       lost in the window between deploying this and adding the key. */
+    var key = form.elements.access_key;
+    if (!key || !key.value || /YOUR_ACCESS_KEY_HERE/.test(key.value)) {
       mailtoFallback('No enquiry is lost while the form is being connected.');
       return;
     }
@@ -175,7 +188,13 @@
       body: new FormData(form),
       headers: { Accept: 'application/json' }
     }).then(function (res) {
-      if (!res.ok) { throw new Error('rejected'); }
+      /* Web3Forms answers with JSON carrying its own success flag, and it
+         can report a failure inside an otherwise fine HTTP response. Check
+         both, or a rejected enquiry would be shown to the visitor as sent. */
+      return res.json().catch(function () { return {}; }).then(function (json) {
+        if (!res.ok || json.success === false) { throw new Error('rejected'); }
+      });
+    }).then(function () {
       form.reset();
       say('Thank you — that is with us.', 'good');
       /* Own thank-you page rather than the provider's.
